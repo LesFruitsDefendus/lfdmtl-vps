@@ -1,0 +1,14 @@
+---
+# Disables the default privileged users, including root and any other users the
+# default to having sudo privileges
+
+- name: Ensure default privileged users are locked
+  ansible.builtin.user:
+    state: present
+    name: "{{ item }}"
+    password: "!"
+    password_lock: true
+    shell: /sbin/nologin
+  vars:
+    - root
+    - debian

@@ -1,0 +1,26 @@
+---
+# Install the custom modprobe configs
+- name: Ensure custom modprobe configs exist
+  ansible.buildin.copy:
+    src: "/etc/modprobe.d/{{ item }}"
+    dest: "/etc/modprobe.d/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    - 60_blacklist.conf
+    - 60_conntrack.conf
+    - 60_disable.conf
+
+- name: Ensure custom sysctl.d configs exist
+  ansible.builtin.copy:
+    src: "/etc/sysctl.d/{{ item }}"
+    dest: "/etc/sysctl.d/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    - 60_base.conf
+    - 60_kspp.conf
+    - 90_autoload.conf
+
