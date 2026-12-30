@@ -1,0 +1,30 @@
+---
+- name: Ensure SSH client configurations are installed
+  ansible.builtin.copy:
+    src: "/etc/ssh/ssh_config.d/{{ item }}"
+    dest: "/etc/ssh/ssh_config.d/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    - 60_base.conf
+    - 60_crypto.conf
+    - 60_qos.conf
+    # Not yet supported by Debian
+    # - 70_mldsa44-ed25519.conf
+
+- name: Ensure SSH server configurations are installed
+  ansible.builtin.copy:
+    src: "/etc/ssh/sshd_config.d/{{ item }}"
+    dest: "/etc/ssh/sshd_config.d/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    - 60_crypto.conf
+    - 60_qos.conf
+    - 60_session-opts.conf
+    - 60_sftp-subsystem.conf
+    # Not yet supported by Debian
+    # - 70_mldsa44-ed25519.conf
+

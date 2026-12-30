@@ -1,0 +1,4 @@
+---
+default_admin_users:
+  - debian
+  - root
