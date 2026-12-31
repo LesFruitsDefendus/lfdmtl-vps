@@ -1,0 +1,33 @@
+---
+# This is the preliminary set up playbook. This is intended to be run on a
+# pristine server that hasn't yet had even its users configured.
+#
+# It will run the privileged-users and lock-default-admin-users roles, which
+# will set up the desired users that will have the sudo privilege, and lock the
+# default users that are available on the distro.
+#
+# It should only be run once.
+#
+# @WARNING: This will LOCK the root user and the other default user(s) that have
+# sudo privileges (for example `debian` on Debian).
+#
+# @NOTE: You should have your inventories ALREADY configured locally before
+# running this playbook. Please refer to the README.md in the workspace root for
+# instructions.
+# 
+# @NOTE: This playbook must run as one of the default admin users (`debian` on
+# Debian, `root` on some other systems) - you MUST have an SSH key configured
+# already on that server as that user in order to run this.
+
+- name: Privileged users are set up
+  hosts: all
+  remote_user: "{{ hostvars[inventory_hostname].default_admin_user }}"
+  become: true
+  include_roles:
+    - privileged-users
+
+- name: Defaults admins are locked
+  hosts: all
+  become: true
+  include_roles:
+    - lock-default-admin-users

@@ -1,0 +1,11 @@
+---
+- name: Debug variables
+  hosts: localhost
+  tasks:
+    - name: Hello world
+      ansible.builtin.debug:
+        msg: Hi
+
+    - name: Print vars
+      ansible.builtin.debug:
+        var: vars

@@ -1,0 +1,20 @@
+---
+# This is the default user with admin privileges on the remote server after
+# first installation. 
+default_admin_user: debian
+
+# These are the priviled users on the remote system that nobody should ever be
+# able to log in as. They will be locked with the lock-default-admin-users role.
+users_to_lock:
+  - root
+  - debian
+
+# These are the users that should be created with sudo privileges. 
+# Fill in their desired username(s) and contents of their ~/.ssh/authorized_keys
+# file(s). This is a list, so you can configure as many as you'd like.
+allowed_sudo_users:
+  - 
+    username: 
+    authorized_keys: |
+      INSERT_YOUR_PUBLIC_KEY(S) HERE
+
