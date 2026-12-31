@@ -1,0 +1,4 @@
+# The following users can use the sudo command
+{% for user in allowed_sudo_users %}
+{{ user.username }}  ALL=(ALL) NOPASSWD: ALL 
+{% endfor %}

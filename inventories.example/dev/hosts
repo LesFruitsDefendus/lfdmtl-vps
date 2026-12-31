@@ -1,0 +1,7 @@
+servers:
+  hosts:
+    dev01:
+      # Set the IP or domain name of the server here
+      ansible_host: 
+      
+# vim: set ft=yaml :

@@ -1,0 +1,12 @@
+---
+# Configure sudo to allow any user in the "admin" group to run any command as
+# root. This is accomplished with an extra config file in /etc/sudoers.d/ to
+# avoid running into compatibility issues with the default config
+
+- name: Configure sudo users
+  ansible.builtin.template:
+    src: etc/sudoers.d/60_sudo-users.conf
+    dest: /etc/sudoers.d/60_sudo-users.conf
+    owner: root
+    group: root
+    mode: "0600"
